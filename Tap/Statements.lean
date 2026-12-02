@@ -624,3 +624,22 @@ abbrev Tap.four_t_base_15.Statement : Prop := BasisPart 8100 8577
 abbrev Tap.four_tc_s0.Statement : Prop := Step front 8577 49780
 abbrev Tap.four_tc_s1.Statement : Prop := Step front 49780 62497
 end
+
+
+/-! ## The statements of cut proposal `9117144d-ddac-4d10-88f9-3ed08ad2fd80` (a cut of `four_tc_s0`), as kardashev filed them on 2026-12-02, from here to the next such heading or the end of the file.
+They stand as filed (sha256 2f3fb1b3eb28ab1ff0e654e5ce0224799ec6fdadbecbf7a2c87710496e5a1228), inside a `section`: their first line opens namespaces that an earlier part of this file defines, and the section ends that where it ends. -/
+section
+open Circuits KardashevFourNormal KardashevFourBridge KardashevSmallRUP KardashevFourRUP
+abbrev Tap.four_tc_n0.Statement : Prop := Step front 8577 22598
+abbrev Tap.four_tc_n1.Statement : Prop := Step front 22598 25753
+abbrev Tap.four_tc_n2.Statement : Prop := Step front 25753 30290
+abbrev Tap.four_tc_n3.Statement : Prop := Step front 30290 32019
+abbrev Tap.four_tc_n4.Statement : Prop := Step front 32019 34210
+abbrev Tap.four_tc_n5.Statement : Prop := Step front 34210 38003
+abbrev Tap.four_tc_n6.Statement : Prop := Step front 38003 39642
+abbrev Tap.four_tc_n7.Statement : Prop := Step front 39642 41426
+abbrev Tap.four_tc_n8.Statement : Prop := Step front 41426 44919
+abbrev Tap.four_tc_n9.Statement : Prop := Step front 44919 46378
+abbrev Tap.four_tc_n10.Statement : Prop := Step front 46378 48178
+abbrev Tap.four_tc_n11.Statement : Prop := Step front 48178 49780
+end

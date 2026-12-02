@@ -1,0 +1,3 @@
+import Tap.Statements
+open Circuits KardashevSmallRUP KardashevFourRUP KardashevFourNormal KardashevFourBridge
+theorem Tap.four_tc_s0_by_units (h0 : Tap.four_tc_n0.Statement) (h1 : Tap.four_tc_n1.Statement) (h2 : Tap.four_tc_n2.Statement) (h3 : Tap.four_tc_n3.Statement) (h4 : Tap.four_tc_n4.Statement) (h5 : Tap.four_tc_n5.Statement) (h6 : Tap.four_tc_n6.Statement) (h7 : Tap.four_tc_n7.Statement) (h8 : Tap.four_tc_n8.Statement) (h9 : Tap.four_tc_n9.Statement) (h10 : Tap.four_tc_n10.Statement) (h11 : Tap.four_tc_n11.Statement) : Tap.four_tc_s0.Statement := (step_trans h0 (step_trans h1 (step_trans h2 (step_trans h3 (step_trans h4 (step_trans h5 (step_trans h6 (step_trans h7 (step_trans h8 (step_trans h9 (step_trans h10 h11)))))))))))

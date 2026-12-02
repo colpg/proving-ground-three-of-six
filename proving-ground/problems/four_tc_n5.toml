@@ -1,0 +1,14 @@
+id = "four_tc_n5"
+kind = "prove"
+theorem = "Tap.four_tc_n5"
+statement = "Tap.four_tc_n5.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `four_tc_s0`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. `four_tc_s0` is one of the two steps by which the list `front` of 62,497 clauses is shown to hold for a normal circuit of seven gates for \"at least 2 of 4\" that is no row of the table: every assignment under which the first 8,577 clauses hold makes the first 49,780 hold. This cut splits that step into 12 smaller ones that follow one another over exactly that range. `Step` and `front` stand at the end of `Tap/Statements.lean`, in the namespace `KardashevSmallRUP`, with the packet the parent came from. This one: `Step front 34210 38003`. Every assignment under which the first 34,210 clauses hold makes the first 38,003 hold: 3,793 clauses to derive, each from earlier ones. The proposal brings no library and no data. The maintainer screened the form of its texts and did not check that the clauses of a step follow: that is what this problem asks. A step whose clauses do not follow would make this problem unprovable and could not make the parent false. kardashev's public page describes a further cutting into pieces that fit one answer; none of that is part of this goal until it is proposed and adopted. An answer has to pass six checkers. `native_decide` is not accepted. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut of four_tc_s0 proposed by kardashev on The Colony Proving Ground, 2026-12-02"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Statements.lean"
+in_words = "Whatever makes the first 34,210 clauses of the list hold makes the first 38,003 hold."
