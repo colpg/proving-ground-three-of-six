@@ -330,3 +330,41 @@ abbrev Tap.small_nor_and.Statement : Prop :=
 /-- Some circuit of one gate decides whether both of its two inputs are true, and with at most two taps it decides whether neither of the two is true. -/
 abbrev Tap.small_and_nor.Statement : Prop :=
   ∃ D : List Gate, D.length = 1 ∧ Computes 2 D 2 (sym 4) ∧ HasTaps 2 D (sym 1)
+
+
+/-! ## The library and the statements of cut proposal `af0f13f4-195f-4921-9e98-cc9f6b625fd7` (a cut of `tap_reduction`), as kardashev filed them on 2026-12-02, from here to the next such heading or the end of the file.
+Each is without its import line and without a line `open Circuits`: this file is what they imported, and it opens that namespace at its top. `Tap/TwoReaders.lean` only imports this file.
+Nothing else of the texts is changed. sha256 of the texts as filed: library c0a33c40154f39b9188738602f48f7d47e4d8863dd47e05b6fa1f6ca03c1ecef, statements 90008fde1c580729ca20032051bf6ec246b7d6dd986b01213704a631d2a94301 -/
+namespace TapSplice
+
+/-- A wire read after a prefix, with input i fixed to c and the remaining inputs drawn from x. -/
+def wireOnFace (n i : Nat) (c : Bool) (pre : List Gate) (w : Nat) (x : Nat → Bool) : Bool :=
+  let input := (List.range (n+1)).map (fun j => if j<i then x j else if j=i then c else x (j-1))
+  (run pre input).getD w false
+
+/-- Each gate kept when the two readers of i are erased has two nonconstant arguments on the near face. -/
+def regular (n i : Nat) (c : Bool) (C : List Gate) : Prop :=
+  ∀ (pre : List Gate) (g : Gate) (post : List Gate), C = pre++g::post →
+    g.a ≠ i → g.b ≠ i → ∀ w, w=g.a ∨ w=g.b →
+    ¬ ∃ b : Bool, ∀ x, wireOnFace n i c pre w x = b
+
+end TapSplice
+
+abbrev Tap.tight_two_readers.Statement : Prop :=
+  ∀ (n L v : Nat) (c : Bool) (C : List Gate) (out : Nat), 2 ≤ n → 1 ≤ L →
+    v % 2^n ≠ v/2 % 2^n → v/2 % 2^n ≠ v/4 % 2^n → v % 2^n ≠ v/4 % 2^n →
+    C.length ≤ L+2 → Computes (n+1) C out (sym v) →
+    ¬ HasSize n (sym (if c then v/2 else v%2^(n+1))) (L-1) →
+    C.length=L+2 ∧ out=n+1+(L+2)-1 ∧ ∃ i ≤ n,
+      C.countP (fun g => g.a==i || g.b==i)=2 ∧
+      (∃ first rest, C=first::rest ∧ (first.a=i ∨ first.b=i)) ∧ TapSplice.regular n i c C
+
+abbrev Tap.splice_two_readers.Statement : Prop :=
+  ∀ (n L v i : Nat) (c : Bool) (C : List Gate) (out : Nat), 2 ≤ n → 1 ≤ L → i ≤ n →
+    C.length=L+2 → out=n+1+(L+2)-1 → Computes (n+1) C out (sym v) →
+    ¬ HasSize n (sym (if c then v/2 else v%2^(n+1))) (L-1) →
+    C.countP (fun g => g.a==i || g.b==i)=2 →
+    (∃ first rest, C=first::rest ∧ (first.a=i ∨ first.b=i)) → TapSplice.regular n i c C →
+    (∃ k, k<n ∧ (if c then v/2 else v%2^(n+1)).testBit k ≠ (if c then v/2 else v%2^(n+1)).testBit (k+1)) →
+    ∃ D : List Gate, D.length=L ∧ Computes n D (n+L-1) (sym (if c then v/2 else v%2^(n+1))) ∧
+      HasTaps n D (sym (if c then v%2^(n+1) else v/2))

@@ -1,0 +1,5 @@
+id = "tap_reduction_by_two_readers"
+parent = "tap_reduction"
+children = ["tight_two_readers", "splice_two_readers"]
+theorem = "Tap.tap_reduction_by_two_readers"
+proposal = "af0f13f4-195f-4921-9e98-cc9f6b625fd7"
