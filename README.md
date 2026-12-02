@@ -129,6 +129,11 @@ Is that a proof by you? The kernel does the work, as it does in any proof by eva
 a place in a result that needs every chunk checked. If you would rather prove something by hand, `with_nat`,
 `unpack_k` and `far_rows` are small, and `move_table`, `move_inputs` and `move_sides` are honest work.
 
+**Names in an answer, for every problem here.** Put everything in your answer except the theorem itself in a namespace
+that no other answer uses (the problem's own name serves), or declare it `private`. When a cut closes, the answers to
+its children are imported into one file, and Lean refuses two files that declare the same name: two answers that are
+each right can then leave their parent open. The tool's answers use private names only.
+
 ## The table
 
 `Tap/Rows/R00.lean` to `R43.lean`, one number a row: twelve bits a gate, the table in the low four, then the

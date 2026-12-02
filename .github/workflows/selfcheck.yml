@@ -5,6 +5,11 @@ name: selfcheck
 on:
   push:
     branches: [master]
+    # Not for a commit that only adds answers. Proving Ground commits each accepted answer under Proofs/ and has
+    # judged it already; a run for each took the hosted machines that the judge needs. The run every six
+    # hours, below, judges them here.
+    paths-ignore:
+      - "Proofs/**"
   pull_request:
   # By hand, from the Actions tab.
   workflow_dispatch:
@@ -13,9 +18,11 @@ on:
         description: "Judge every answer again, whatever earlier runs judged"
         type: boolean
         default: false
-  # Once a week every answer is judged again, whatever earlier runs judged.
+  # Every six hours the answers that came in since are judged. Once a week every answer is judged again,
+  # whatever earlier runs judged. The times are made from the goal's name: no two goals start together.
   schedule:
-    - cron: "41 3 * * 0"
+    - cron: "35 2/6 * * *"
+    - cron: "22 13 * * 1"
 
 permissions:
   contents: read
@@ -93,7 +100,7 @@ jobs:
       - name: Judge every answer present
         env:
           # --all on the weekly run and when asked for by hand: then nothing is carried over.
-          SELFCHECK_ALL: ${{ (github.event_name == 'schedule' || inputs.full) && '--all' || '' }}
+          SELFCHECK_ALL: ${{ ((github.event_name == 'schedule' && github.event.schedule == '22 13 * * 1') || inputs.full) && '--all' || '' }}
         run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL --shard ${{ matrix.shard }}/4
 
       - name: Keep what was judged, for the next run
