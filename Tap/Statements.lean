@@ -311,3 +311,22 @@ abbrev Tap.tap_listed_sound.Statement : Prop :=
   ∀ (n : Nat) (gs : List Gate) (out : Nat) (f : List Bool → Bool) (rows : List (Nat × Bool)),
     tapFreeB n gs out rows = true → (∀ p ∈ rows, f (bits n p.1) = p.2) →
     ∀ u ∈ tapsOf gs out (n+gs.length), ∀ v ∈ tapsOf gs out (n+gs.length), ¬ComputesTapped n gs out [u,v] f
+
+
+/-! ## Added by the maintainer after the goal went live (batch 3), from here to the next such heading or the end of the file. -/
+
+/-- Some circuit of one gate decides whether at least one of its two inputs is true, and with at most two taps it decides whether not both of the two are true. -/
+abbrev Tap.small_or_nand.Statement : Prop :=
+  ∃ D : List Gate, D.length = 1 ∧ Computes 2 D 2 (sym 6) ∧ HasTaps 2 D (sym 3)
+
+/-- Some circuit of one gate decides whether not both of its two inputs are true, and with at most two taps it decides whether at least one of the two is true. -/
+abbrev Tap.small_nand_or.Statement : Prop :=
+  ∃ D : List Gate, D.length = 1 ∧ Computes 2 D 2 (sym 3) ∧ HasTaps 2 D (sym 6)
+
+/-- Some circuit of one gate decides whether neither of its two inputs is true, and with at most two taps it decides whether both of the two are true. -/
+abbrev Tap.small_nor_and.Statement : Prop :=
+  ∃ D : List Gate, D.length = 1 ∧ Computes 2 D 2 (sym 1) ∧ HasTaps 2 D (sym 4)
+
+/-- Some circuit of one gate decides whether both of its two inputs are true, and with at most two taps it decides whether neither of the two is true. -/
+abbrev Tap.small_and_nor.Statement : Prop :=
+  ∃ D : List Gate, D.length = 1 ∧ Computes 2 D 2 (sym 4) ∧ HasTaps 2 D (sym 1)

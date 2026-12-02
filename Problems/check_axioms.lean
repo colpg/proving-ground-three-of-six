@@ -80,6 +80,10 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Tap.rows_g1.Statement
   Tap.rows_g2.Statement
   Tap.rows_g3.Statement
+  Tap.small_and_nor.Statement
+  Tap.small_nand_or.Statement
+  Tap.small_nor_and.Statement
+  Tap.small_or_nand.Statement
   Tap.table_free.Statement
   Tap.tap_free_sound.Statement
   Tap.tap_listed_sound.Statement
