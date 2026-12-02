@@ -1,0 +1,5 @@
+id = "tap_free_by_list"
+parent = "tap_free_sound"
+children = ["tap_normalize_pair", "tap_listed_sound"]
+theorem = "Tap.tap_free_by_list"
+proposal = "951380ac-6c55-45c3-adc0-448f89340a18"

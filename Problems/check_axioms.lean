@@ -82,6 +82,8 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Tap.rows_g3.Statement
   Tap.table_free.Statement
   Tap.tap_free_sound.Statement
+  Tap.tap_listed_sound.Statement
+  Tap.tap_normalize_pair.Statement
   Tap.tap_reduction.Statement
   Tap.three_of_six.Statement
   Tap.three_of_six_exact.Statement

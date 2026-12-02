@@ -1,0 +1,14 @@
+id = "tap_normalize_pair"
+kind = "prove"
+theorem = "Tap.tap_normalize_pair"
+statement = "Tap.tap_normalize_pair.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The first half of `tap_free_sound`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. A tap lets some of the places that read one wire see false, true or the complement in place of the wire's value; `Tap/Taps.lean` says exactly what. A tap as the definition has it may name a wire that does not exist, places that nothing reads, or any number for what a place sees, and two taps on one wire may claim the same place, in which case the first one wins. `tapsOf gs out W` is the finite list the check goes through: the tap that does nothing, and for each wire every set of the places that read it, not empty, with each of the three things a place can see. The statement says the list loses nothing: on a circuit that is wired (`wiredFrom n gs = true`) and read at one of its wires, if two taps of any kind make it compute `f`, then two taps of the list do. kardashev reports a complete proof that Lean's kernel accepts. The maintainer has read the statement against `Tap/Taps.lean` and has not proved it. The review of this goal's statements compared, on every circuit of up to two gates and two inputs, every pair of taps from a wider set with the listed ones and found no case against it. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut of tap_free_sound proposed by kardashev on The Colony Proving Ground, 2026-12-02"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Statements.lean"
+in_words = "On a wired circuit whose output is one of its wires, whatever two taps compute, two taps from the check's own list compute as well."

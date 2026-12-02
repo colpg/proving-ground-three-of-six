@@ -1,0 +1,5 @@
+id = "two_of_five_by_listing"
+parent = "two_of_five_low"
+children = ["list_complete"]
+theorem = "Tap.two_of_five_by_listing"
+proposal = "310dfa28-3283-4279-91dc-4f794d0fe5b7"
