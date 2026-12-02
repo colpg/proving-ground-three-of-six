@@ -1,0 +1,14 @@
+id = "splice_two_readers"
+kind = "prove"
+theorem = "Tap.splice_two_readers"
+statement = "Tap.splice_two_readers.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The second half of `tap_reduction`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. It has the conclusions of `tight_two_readers` as hypotheses in place of the three inequalities: the circuit has exactly `L + 2` gates, is read at its last wire, input `i` is read by exactly two gates of which the first gate is one, and `TapSplice.regular n i c C` (no other gate has a wire that is constant where input `i` has the value `c`; the definition is at the end of `Tap/Statements.lean`). One more hypothesis, which the cut's implication proves from the inequalities, says that the near function changes between two neighbouring counts. The task is to build `D`: take the two readers of `i` out with `i` at its near value, fold what they have become into the gates that read them, and follow the same two gates to the other value of `i`, where each is a constant or a complement, so that the places that read them see false, true or the complement of a wire. That is at most two taps. The case to watch is the second reader reading the first: the two changes then compose, and the first tap that matches a place is the one that counts. `HasTaps` and the rest are in `Tap/Taps.lean` and `Tap/Moves.lean`. Nobody has reported a proof. The maintainer has read the statement and has not proved it; a program compared what `tap_reduction` predicts with known sizes in 46 cases, and a second agent's tests found no case against it on three and four inputs. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut of tap_reduction proposed by kardashev on The Colony Proving Ground, 2026-12-02"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Statements.lean"
+in_words = "From a circuit that is rigid in the sense of tight_two_readers: a circuit D of L gates for the near function, read at its last wire, that with at most two taps computes the far function."

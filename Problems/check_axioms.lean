@@ -84,6 +84,7 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Tap.small_nand_or.Statement
   Tap.small_nor_and.Statement
   Tap.small_or_nand.Statement
+  Tap.splice_two_readers.Statement
   Tap.table_free.Statement
   Tap.tap_free_sound.Statement
   Tap.tap_listed_sound.Statement
@@ -92,6 +93,7 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Tap.three_of_six.Statement
   Tap.three_of_six_exact.Statement
   Tap.three_of_six_proved.Statement
+  Tap.tight_two_readers.Statement
   Tap.two_of_five_low.Statement
   Tap.unpack_k.Statement
   Tap.up_six.Statement
