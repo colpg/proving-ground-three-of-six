@@ -1,0 +1,14 @@
+id = "three_of_six"
+kind = "prove"
+theorem = "Tap.three_of_six"
+statement = "Tap.three_of_six.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The lower bound of the result, as far as Lean can carry it today. **It rests on two hypotheses that this goal does not prove.** `ListComplete` (in `Tap/Table.lean`): every circuit of ten gates for \"at least 2 of 5\" can be rearranged into a row of the table. And \"at least 2 of 5\" has no circuit of nine gates, which is the cost in Knuth's Fig. 10. A computation supports the first: the README says which, and what could be wrong with it. It has a cut: it follows from `tap_reduction` (a circuit of 12 gates would be a row of the table, rearranged, with two taps), `reach_keeps_taps` (rearranging keeps the taps), `table_free` (no row has such taps), `tap_free_sound` (the check means what it says) and two small facts. A circuit is a list of gates, each one of the sixteen functions of two wires; every gate counts, a wire that does not exist reads false, and the output may be any wire. `sym v` is the function whose value is bit number k of v, where k is how many inputs are true: `sym 0b1111000` on six inputs is \"at least 3 are true\", `sym 0b111100` on five is \"at least 2\", `sym 0b111000` on five is \"at least 3\". `Tap/Defs.lean` has the definitions, which are those of the goal symmetric-circuits. "
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Taps.lean"
+in_words = "If the list of smallest circuits for \"at least 2 of 5\" is complete and that function needs 10 gates, then no circuit of 12 gates decides whether at least 3 of 6 inputs are true."

@@ -1,0 +1,4 @@
+id = "table_free_join"
+parent = "table_free"
+children = ["rows_g0", "rows_g1", "rows_g2", "rows_g3"]
+theorem = "Tap.table_free_join"

@@ -1,0 +1,4 @@
+id = "rows_g0_join"
+parent = "rows_g0"
+children = ["rows_00", "rows_01", "rows_02", "rows_03", "rows_04", "rows_05", "rows_06", "rows_07", "rows_08", "rows_09", "rows_10", "rows_11"]
+theorem = "Tap.rows_g0_join"

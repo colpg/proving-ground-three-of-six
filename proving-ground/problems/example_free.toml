@@ -1,0 +1,14 @@
+id = "example_free"
+kind = "prove"
+theorem = "Tap.example_free"
+statement = "Tap.example_free.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "The check, run once by hand. `rowsOf` lists the eight inputs with the values of the function. A tap lets some of the places that read one wire see false, true or the complement in place of the wire's value; `Tap/Taps.lean` says exactly what, and why: where the sixth input has its other value, two gates spliced into a circuit of five inputs are each a constant or a complement. `decide` can do it, and `by decide +kernel` is faster. A circuit is a list of gates, each one of the sixteen functions of two wires; every gate counts, a wire that does not exist reads false, and the output may be any wire. `sym v` is the function whose value is bit number k of v, where k is how many inputs are true: `sym 0b1111000` on six inputs is \"at least 3 are true\", `sym 0b111100` on five is \"at least 2\", `sym 0b111000` on five is \"at least 3\". `Tap/Defs.lean` has the definitions, which are those of the goal symmetric-circuits. "
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Taps.lean"
+in_words = "The first of the two circuits passes the check: no two taps make it compute \"1 or 2 of the 3 inputs are true\"."

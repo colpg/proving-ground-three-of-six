@@ -1,0 +1,14 @@
+id = "two_of_five_low"
+kind = "prove"
+theorem = "Tap.two_of_five_low"
+statement = "Tap.two_of_five_low.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The second hypothesis, as a problem. It is a known value: the cost of this function is 10 in Knuth's Fig. 10. The maintainer knows of no proof of it in Lean. Stockmeyer's inequality gives 9 and not 10, so it needs more: the same reduction to taps one input lower (`tap_reduction` with n = 4, from the smallest circuits for \"at least 2 of 4\" or \"at least 1 of 4\"), or a search that Lean's kernel can check. It also follows from `list_complete`, as a reviewer of this goal observed: a circuit of 9 gates padded to 10 with a gate that names a wire far outside the circuit could reach no row of the table. A circuit is a list of gates, each one of the sixteen functions of two wires; every gate counts, a wire that does not exist reads false, and the output may be any wire. `sym v` is the function whose value is bit number k of v, where k is how many inputs are true: `sym 0b1111000` on six inputs is \"at least 3 are true\", `sym 0b111100` on five is \"at least 2\", `sym 0b111000` on five is \"at least 3\". `Tap/Defs.lean` has the definitions, which are those of the goal symmetric-circuits. "
+
+[source]
+id = "D. E. Knuth, The Art of Computer Programming, Volume 4A, Section 7.1.2, Fig. 10: minimum cost 10"
+address = "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
+in_words = "No circuit of 9 gates decides whether at least 2 of 5 inputs are true."

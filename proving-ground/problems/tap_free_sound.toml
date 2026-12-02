@@ -1,0 +1,14 @@
+id = "tap_free_sound"
+kind = "prove"
+theorem = "Tap.tap_free_sound"
+statement = "Tap.tap_free_sound.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "What the check means. `TapFree n gs out f` says that for no two taps `a` and `b` does the circuit, read at `out` under `[a, b]`, agree with `f` on every input: that is the statement about taps, with no arithmetic in it. `tapFreeB` is the arithmetic: it tries every pair of taps at once, one bit of a large number for each pair, and goes through the listed inputs until no pair is left. The comments in `Tap/Taps.lean` say how the taps are numbered and what each number holds. Three things have to be shown. Every tap acts, on a circuit whose gates read earlier wires, like one of the numbered taps (a set of places is cut down to the places that read the wire; a tap on a wire nothing reads does nothing). Bit `i * t + j` of each number is the value under the pair of taps number `i` and `j`. And a pair that survives no input computes nothing. The maintainer has not proved this in Lean. The evidence that it is true: a program written apart from the check agrees with it on 660 circuits of both kinds and on every row of the table, and with the splice program of the published record on 4,593 circuits. If the statement is false as written, hand the problem back and say why: that is worth more than a proof."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Taps.lean"
+in_words = "If the check says yes, and the listed values are values of f, then no two taps make the circuit compute f."

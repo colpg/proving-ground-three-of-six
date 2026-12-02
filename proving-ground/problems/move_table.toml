@@ -1,0 +1,14 @@
+id = "move_table"
+kind = "prove"
+theorem = "Tap.move_table"
+statement = "Tap.move_table.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "One of the five steps of `Reach` (`Tap/Moves.lean`). `HasTaps n gs f` says that some two taps make the circuit, read at its last wire, compute `f`. Only the four low bits of a table are ever read: `Nat.testBit` of `op % 16` at 0, 1, 2 or 3 is that of `op`. The same two taps do. The work is in going through the list of gates. The list of smallest circuits holds one circuit of each family under these steps, so what the table shows for its rows reaches every smallest circuit only through them. A tap lets some of the places that read one wire see false, true or the complement in place of the wire's value; `Tap/Taps.lean` says exactly what, and why: where the sixth input has its other value, two gates spliced into a circuit of five inputs are each a constant or a complement. The maintainer has not proved this in Lean; a test applied every such step to 660 circuits, 21,752 steps, and the check gave the same answer before and after each. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Moves.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Moves.lean"
+in_words = "Dropping the bits of a gate's table above the fourth keeps \"some two taps make it compute f\"."

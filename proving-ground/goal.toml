@@ -1,0 +1,7 @@
+title = "At least 3 of 6 needs 13 gates: the part of a computed result that Lean can check"
+licence = "Apache-2.0"
+statements = "Tap.Statements"
+# The result, its two hypotheses as problems, the meaning of the check, and the small examples. Everything else is reached through cuts.
+roots = ["with_nat", "example_same", "example_free", "example_taps", "three_of_six_proved"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Tap"]

@@ -1,0 +1,14 @@
+id = "reach_keeps_taps"
+kind = "prove"
+theorem = "Tap.reach_keeps_taps"
+statement = "Tap.reach_keeps_taps.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "It has a cut: an induction over `Reach` from the five problems `move_inputs`, `move_sides`, `move_table`, `move_complement` and `move_gates`, so nobody has to answer it by itself."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Moves.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Moves.lean"
+in_words = "Rearranging a circuit by any number of the five steps keeps \"some two taps make it compute f\"."

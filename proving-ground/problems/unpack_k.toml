@@ -1,0 +1,14 @@
+id = "unpack_k"
+kind = "prove"
+theorem = "Tap.unpack_k"
+statement = "Tap.unpack_k.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "`unpack n x` reads a circuit of n gates from one number, twelve bits a gate. `unpackK` does the same and makes the kernel work each field out once, with `withNat`. An induction on n; `with_nat` is the fact it needs, and an answer may import its proof."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Taps.lean"
+in_words = "`unpackK` hands on the same circuit that `unpack` gives."

@@ -1,0 +1,111 @@
+# Builds the goal and judges every answer present (here, the cuts) with Lean's own judge, sandbox on.
+# Nothing here holds a secret, and the token can only read this repository.
+name: selfcheck
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # By hand, from the Actions tab.
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Judge every answer again, whatever earlier runs judged"
+        type: boolean
+        default: false
+  # Once a week every answer is judged again, whatever earlier runs judged.
+  schedule:
+    - cron: "41 3 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selfcheck-${{ github.ref }}
+  # A run in progress is never cancelled. Each accepted answer is a commit, and when a newer commit
+  # cancelled the run before it, no run finished on a busy goal (seen on 2026-11-30). GitHub keeps
+  # one run going and the newest one waiting, so the newest commit is always checked in the end.
+  cancel-in-progress: false
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-24.04
+    # The answers are judged in 4 parts side by side: a full pass over this goal takes hours in one job.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    timeout-minutes: 180
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean release and the sandbox tool
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          # Outside the home directory: the judge's sandbox hides home directories.
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          # The machine lists package sources that have nothing to do with us, and one of them failing must not fail this.
+          sudo apt-get update -qq || echo "apt-get update reported errors; installing anyway"
+          sudo apt-get install -y -qq bubblewrap
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Let the sandbox start
+        run: |
+          # Ubuntu 24.04 refuses unprivileged user namespaces unless a profile allows the program.
+          # The narrow fix is a profile for this one executable. The broad one is a system setting.
+          probe() { bwrap --unshare-user --ro-bind / / true 2>/dev/null; }
+          if probe; then echo "the sandbox starts as the machine comes"; exit 0; fi
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap || true
+          if probe; then echo "the sandbox starts with a profile for bwrap alone"; exit 0; fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if probe; then echo "the sandbox starts only with the system-wide setting relaxed"; exit 0; fi
+          echo "the sandbox cannot start on this machine"; exit 1
+
+      - name: Check that the build's sandbox is in force
+        run: bash tools/build.sh --check-sandbox
+
+      - name: Build the goal inside the sandbox
+        # The files in Proofs/ and Cuts/ are answers, and an answer can run code while it builds.
+        run: bash tools/build.sh
+
+      - name: What earlier runs judged
+        # A list of answers that the judge accepted, each under a key made of the answer and of everything
+        # it could depend on. Kept outside the repository's directory, which the sandbox hides from a build.
+        id: state
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/selfcheck-state.json
+          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-
+            selfcheck-state-${{ github.base_ref }}-part${{ matrix.shard }}of4-
+
+      - name: Judge every answer present
+        env:
+          # --all on the weekly run and when asked for by hand: then nothing is carried over.
+          SELFCHECK_ALL: ${{ (github.event_name == 'schedule' || inputs.full) && '--all' || '' }}
+        run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL --shard ${{ matrix.shard }}/4
+
+      - name: Keep what was judged, for the next run
+        # Also when the judging failed or was stopped: what it had accepted until then is kept. Not when the
+        # run failed before the list was fetched: an empty list saved then would hide the one before it.
+        if: always() && steps.state.outcome == 'success'
+        run: |
+          test -f "$RUNNER_TEMP/selfcheck-state.json" || echo '{"accepted": {}}' > "$RUNNER_TEMP/selfcheck-state.json"
+
+      - name: Save the list
+        if: always() && steps.state.outcome == 'success'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/selfcheck-state.json
+          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}

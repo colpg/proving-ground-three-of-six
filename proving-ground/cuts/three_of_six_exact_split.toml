@@ -1,0 +1,4 @@
+id = "three_of_six_exact_split"
+parent = "three_of_six_exact"
+children = ["up_six", "three_of_six"]
+theorem = "Tap.three_of_six_exact_split"

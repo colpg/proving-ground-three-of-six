@@ -1,0 +1,4 @@
+id = "reach_by_moves"
+parent = "reach_keeps_taps"
+children = ["move_inputs", "move_sides", "move_table", "move_complement", "move_gates"]
+theorem = "Tap.reach_by_moves"

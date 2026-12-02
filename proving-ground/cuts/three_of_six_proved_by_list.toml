@@ -1,0 +1,4 @@
+id = "three_of_six_proved_by_list"
+parent = "three_of_six_proved"
+children = ["three_of_six_exact", "list_complete", "two_of_five_low"]
+theorem = "Tap.three_of_six_proved_by_list"

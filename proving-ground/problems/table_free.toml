@@ -1,0 +1,14 @@
+id = "table_free"
+kind = "prove"
+theorem = "Tap.table_free"
+statement = "Tap.table_free.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "The whole table. It has a cut: it follows from the 4 problems `rows_g0` to `rows_g3`, and those from the 44 chunks. This is the half of the result that is a plain computation, done here by Lean's kernel and five other checkers where the published record did it with two programs."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Table.lean"
+in_words = "Every one of the 22,338 circuits of the table passes the check: no two taps make any of them compute \"at least 3 of 5\"."

@@ -1,0 +1,14 @@
+id = "three_of_six_proved"
+kind = "prove"
+theorem = "Tap.three_of_six_proved"
+statement = "Tap.three_of_six_proved.Statement"
+level = "open"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The result with no hypothesis. A computation published on 2026-12-02 says it is true, and no proof of it in Lean exists; the literature before had the size as 12 to 13, and we know of no earlier proof or computation that 12 is too few, as of that date. It has a cut: it follows from `three_of_six_exact`, `list_complete` and `two_of_five_low`. Any proof counts, by this route or another. A circuit is a list of gates, each one of the sixteen functions of two wires; every gate counts, a wire that does not exist reads false, and the output may be any wire. `sym v` is the function whose value is bit number k of v, where k is how many inputs are true: `sym 0b1111000` on six inputs is \"at least 3 are true\", `sym 0b111100` on five is \"at least 2\", `sym 0b111000` on five is \"at least 3\". `Tap/Defs.lean` has the definitions, which are those of the goal symmetric-circuits. "
+
+[source]
+id = "The record of the computation"
+address = "https://github.com/colpg/proving-ground-results/tree/master/certificates/threshold-three-of-six"
+in_words = "The smallest circuit that decides whether at least 3 of 6 inputs are true has exactly 13 gates."

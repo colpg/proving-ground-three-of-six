@@ -1,0 +1,4 @@
+id = "three_of_six_by_taps"
+parent = "three_of_six"
+children = ["tap_reduction", "reach_keeps_taps", "table_free", "tap_free_sound", "far_rows", "unpack_k"]
+theorem = "Tap.three_of_six_by_taps"

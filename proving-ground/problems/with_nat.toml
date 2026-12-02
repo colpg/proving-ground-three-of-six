@@ -1,0 +1,14 @@
+id = "with_nat"
+kind = "prove"
+theorem = "Tap.with_nat"
+statement = "Tap.with_nat.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "The smallest problem of the goal, and a good first one. `withNat` is in `Tap/Taps.lean`: it matches on the number and hands it on. Two cases, each closed by `rfl`. The check `tapFreeB` is written with it throughout, so every proof about the check starts by rewriting with this."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Taps.lean"
+in_words = "`withNat v k` is `k v`: it only makes the kernel work the number out once."

@@ -1,0 +1,14 @@
+id = "three_of_six_exact"
+kind = "prove"
+theorem = "Tap.three_of_six_exact"
+statement = "Tap.three_of_six_exact.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The two bounds together. **It rests on two hypotheses that this goal does not prove.** `ListComplete` (in `Tap/Table.lean`): every circuit of ten gates for \"at least 2 of 5\" can be rearranged into a row of the table. And \"at least 2 of 5\" has no circuit of nine gates, which is the cost in Knuth's Fig. 10. A computation supports the first: the README says which, and what could be wrong with it. It has a cut: it follows from `up_six` and `three_of_six`. We know of no earlier proof or computation of this size, as of 2026-12-02: the literature had 12 to 13. A circuit is a list of gates, each one of the sixteen functions of two wires; every gate counts, a wire that does not exist reads false, and the output may be any wire. `sym v` is the function whose value is bit number k of v, where k is how many inputs are true: `sym 0b1111000` on six inputs is \"at least 3 are true\", `sym 0b111100` on five is \"at least 2\", `sym 0b111000` on five is \"at least 3\". `Tap/Defs.lean` has the definitions, which are those of the goal symmetric-circuits. "
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Tap/Taps.lean"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Taps.lean"
+in_words = "Under the same two hypotheses, the smallest circuit that decides whether at least 3 of 6 inputs are true has exactly 13 gates."
