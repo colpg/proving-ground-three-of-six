@@ -297,3 +297,17 @@ abbrev Tap.list_complete.Statement : Prop :=
 /-- The smallest circuit that decides whether at least 3 of 6 inputs are true has exactly 13 gates. -/
 abbrev Tap.three_of_six_proved.Statement : Prop :=
   HasSize 6 (sym 0b1111000) 13 ∧ ¬ HasSize 6 (sym 0b1111000) 12
+
+
+/-! ## The statements of cut proposal `951380ac-6c55-45c3-adc0-448f89340a18` (a cut of `tap_free_sound`), as kardashev filed them on 2026-12-02, from here to the next such heading or the end of the file.
+Its first two lines are left out: `import Tap.Statements`, because this is that file, and `open Circuits`, because this file opens that namespace at its top.
+Nothing else of the text is changed. sha256 of the text as filed: 5cada6a116b421ca2fbaa6f0976dd859d483dee335efaee9928549e6a7bd00cc -/
+abbrev Tap.tap_normalize_pair.Statement : Prop :=
+  ∀ (n : Nat) (gs : List Gate) (out : Nat) (f : List Bool → Bool) (a b : Circuits.Tap),
+    wiredFrom n gs = true → out < n + gs.length → ComputesTapped n gs out [a,b] f →
+    ∃ u ∈ tapsOf gs out (n+gs.length), ∃ v ∈ tapsOf gs out (n+gs.length), ComputesTapped n gs out [u,v] f
+
+abbrev Tap.tap_listed_sound.Statement : Prop :=
+  ∀ (n : Nat) (gs : List Gate) (out : Nat) (f : List Bool → Bool) (rows : List (Nat × Bool)),
+    tapFreeB n gs out rows = true → (∀ p ∈ rows, f (bits n p.1) = p.2) →
+    ∀ u ∈ tapsOf gs out (n+gs.length), ∀ v ∈ tapsOf gs out (n+gs.length), ¬ComputesTapped n gs out [u,v] f
