@@ -25,6 +25,14 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Tap.example_same.Statement
   Tap.example_taps.Statement
   Tap.far_rows.Statement
+  Tap.four_t_base_12.Statement
+  Tap.four_t_base_13.Statement
+  Tap.four_t_base_14.Statement
+  Tap.four_t_base_15.Statement
+  Tap.four_t_normal.Statement
+  Tap.four_tc_basis.Statement
+  Tap.four_tc_s0.Statement
+  Tap.four_tc_s1.Statement
   Tap.four_threshold_checks.Statement
   Tap.four_threshold_cover.Statement
   Tap.four_threshold_low.Statement
