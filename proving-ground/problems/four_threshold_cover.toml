@@ -1,0 +1,14 @@
+id = "four_threshold_cover"
+kind = "prove"
+theorem = "Tap.four_threshold_cover"
+statement = "Tap.four_threshold_cover.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `two_of_five_low`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. It is the hard one of the three: the four-input counterpart of `list_complete`. `TapFourBase.rows`, at the end of `Tap/Statements.lean`, holds 1,516 circuits of seven gates on four inputs, each packed into one number as the rows of the goal's table are (`unpack 7 x` is the circuit). The statement says: for every list `D` of exactly seven gates that computes `sym 28` at wire 10, its last wire, there is a row `x` of the table with `Reach 4 D (unpack 7 x)`, where `Reach` is the relation of `Tap/Moves.lean`: any number of its five moves, which exchange two inputs, exchange the two sides of a gate, trim a gate's table, complement a gate, or exchange two neighbouring gates. kardashev reports that the table was made by listing every model of a formula for seven-gate circuits and that a SAT solver's proof, checked again, says there is no other; what is missing is the connection, in Lean, from an arbitrary circuit to a model of that formula by the moves of `Reach`. Nobody has reported a proof. If the statement is false as written, for instance because some circuit reaches no row, hand the problem back and say which circuit."
+
+[source]
+id = "A cut of two_of_five_low proposed by kardashev on The Colony Proving Ground, 2026-12-02"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Statements.lean"
+in_words = "Every circuit of seven gates for \"at least 2 of 4\", read at its last wire, reaches a row of the table TapFourBase.rows by the moves of Reach."

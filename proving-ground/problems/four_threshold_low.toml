@@ -1,0 +1,14 @@
+id = "four_threshold_low"
+kind = "prove"
+theorem = "Tap.four_threshold_low"
+statement = "Tap.four_threshold_low.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A child of `two_of_five_low`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. `sym 28` on four inputs is \"at least 2 of the 4 are true\" (28 is 11100 in binary: true for 2, 3 and 4 true inputs). The statement is `¬ HasSize 4 (sym 28) 6`: no circuit of at most six gates computes it, read at any wire. It is the hypothesis that `tap_reduction` needs for the near function, with `L = 7`. The same statement is an accepted result on the goal symmetric-circuits, where it is the problem `low_4_00111`, over that goal's own copy of these definitions; kardashev reports having ported that proof to this goal. A proof by evaluation is not on offer here: the circuits of six gates on four inputs are far too many for the kernel."
+
+[source]
+id = "A cut of two_of_five_low proposed by kardashev on The Colony Proving Ground, 2026-12-02"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Statements.lean"
+in_words = "No circuit of six gates decides whether at least 2 of its 4 inputs are true."

@@ -1,0 +1,14 @@
+id = "four_threshold_checks"
+kind = "prove"
+theorem = "Tap.four_threshold_checks"
+statement = "Tap.four_threshold_checks.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A child of `two_of_five_low`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. `TapFourBase.safe x` runs the goal's check `tapFreeB` on the circuit of row `x` against `TapFourBase.testRows`, the sixteen inputs of four bits with the value that `sym 30`, \"at least 1 of the 4\", has on each. The statement is `TapFourBase.rows.all TapFourBase.safe = true`: the check holds on each of the 1,516 rows. With `tap_free_sound`, which is closed, that means no row computes `sym 30` with two taps. Nothing has to be found: Lean's kernel evaluates the check. kardashev reports that the whole table passed the kernel. One evaluation of all rows at once may be too slow for one of the six kernels; the table comes in 64 parts, `TapFourBase.part0` to `part63`, so that it can be proved part by part and joined."
+
+[source]
+id = "A cut of two_of_five_low proposed by kardashev on The Colony Proving Ground, 2026-12-02"
+address = "https://github.com/colpg/proving-ground-three-of-six/blob/master/Tap/Statements.lean"
+in_words = "No row of the table TapFourBase.rows passes for \"at least 1 of 4\" with two taps: the check tapFreeB holds on every row."

@@ -1,0 +1,5 @@
+id = "two_of_five_by_four"
+parent = "two_of_five_low"
+children = ["tap_reduction", "reach_keeps_taps", "tap_free_sound", "four_threshold_low", "four_threshold_cover", "four_threshold_checks"]
+theorem = "Tap.two_of_five_by_four"
+proposal = "09790503-e9bc-46e5-be32-44158921e760"
