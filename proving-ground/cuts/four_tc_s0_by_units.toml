@@ -1,0 +1,5 @@
+id = "four_tc_s0_by_units"
+parent = "four_tc_s0"
+children = ["four_tc_n0", "four_tc_n1", "four_tc_n2", "four_tc_n3", "four_tc_n4", "four_tc_n5", "four_tc_n6", "four_tc_n7", "four_tc_n8", "four_tc_n9", "four_tc_n10", "four_tc_n11"]
+theorem = "Tap.four_tc_s0_by_units"
+proposal = "9117144d-ddac-4d10-88f9-3ed08ad2fd80"
