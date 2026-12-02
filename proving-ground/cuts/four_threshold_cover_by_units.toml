@@ -1,0 +1,5 @@
+id = "four_threshold_cover_by_units"
+parent = "four_threshold_cover"
+children = ["four_threshold_low", "four_t_normal", "four_tc_basis", "four_t_base_12", "four_t_base_13", "four_t_base_14", "four_t_base_15", "four_tc_s0", "four_tc_s1"]
+theorem = "Tap.four_threshold_cover_by_units"
+proposal = "402e709e-f340-4d2d-b78f-28a3950215bb"
