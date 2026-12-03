@@ -30,6 +30,30 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Tap.four_t_base_14.Statement
   Tap.four_t_base_15.Statement
   Tap.four_t_normal.Statement
+  Tap.four_t_num_000.Statement
+  Tap.four_t_num_001.Statement
+  Tap.four_t_num_002.Statement
+  Tap.four_t_num_003.Statement
+  Tap.four_t_num_004.Statement
+  Tap.four_t_num_005.Statement
+  Tap.four_t_num_006.Statement
+  Tap.four_t_num_007.Statement
+  Tap.four_t_num_008.Statement
+  Tap.four_t_num_009.Statement
+  Tap.four_t_num_010.Statement
+  Tap.four_t_num_011.Statement
+  Tap.four_t_num_012.Statement
+  Tap.four_t_num_013.Statement
+  Tap.four_t_num_014.Statement
+  Tap.four_t_num_015.Statement
+  Tap.four_t_num_016.Statement
+  Tap.four_t_num_017.Statement
+  Tap.four_t_num_018.Statement
+  Tap.four_t_num_019.Statement
+  Tap.four_t_num_020.Statement
+  Tap.four_t_num_021.Statement
+  Tap.four_t_num_022.Statement
+  Tap.four_t_num_023.Statement
   Tap.four_tc_basis.Statement
   Tap.four_tc_n0.Statement
   Tap.four_tc_n1.Statement

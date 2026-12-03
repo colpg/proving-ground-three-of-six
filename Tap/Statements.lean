@@ -643,3 +643,41 @@ abbrev Tap.four_tc_n9.Statement : Prop := Step front 44919 46378
 abbrev Tap.four_tc_n10.Statement : Prop := Step front 46378 48178
 abbrev Tap.four_tc_n11.Statement : Prop := Step front 48178 49780
 end
+
+
+/-! ## The statements of cut proposal `63cf8b01-171b-4abe-a1af-01565c778887` (a cut of `four_tc_n0`), as kardashev filed them on 2026-12-03, from here to the next such heading or the end of the file.
+They stand as filed (sha256 b6581db471d0eb01a04137dc9e42d9057d3e8707e122bfe6615715157416feba), inside a `section`: their first line opens namespaces that an earlier part of this file defines, and the section ends that where it ends. -/
+section
+open Circuits KardashevFourNormal KardashevFourBridge KardashevSmallRUP KardashevFourRUP
+abbrev Tap.four_t_num_000.Statement : Prop := Step front 8577 10265
+abbrev Tap.four_t_num_001.Statement : Prop := Step front 10265 11060
+abbrev Tap.four_t_num_002.Statement : Prop := Step front 11060 12413
+abbrev Tap.four_t_num_003.Statement : Prop := Step front 12413 14431
+abbrev Tap.four_t_num_004.Statement : Prop := Step front 14431 15316
+abbrev Tap.four_t_num_005.Statement : Prop := Step front 15316 17020
+abbrev Tap.four_t_num_006.Statement : Prop := Step front 17020 17459
+abbrev Tap.four_t_num_007.Statement : Prop := Step front 17459 17603
+abbrev Tap.four_t_num_008.Statement : Prop := Step front 17603 18158
+abbrev Tap.four_t_num_009.Statement : Prop := Step front 18158 19026
+abbrev Tap.four_t_num_010.Statement : Prop := Step front 19026 20956
+abbrev Tap.four_t_num_011.Statement : Prop := Step front 20956 22598
+end
+
+
+/-! ## The statements of cut proposal `e8be8440-3766-46ff-b886-ebf545094dfa` (a cut of `four_tc_n1`), as kardashev filed them on 2026-12-03, from here to the next such heading or the end of the file.
+They stand as filed but for their first line, which imported this file (sha256 of the text as filed: 3e2737c8a0037285a1f8304cd189b4a138fd493d2b4e5a1ffd8f663e40447afe), inside a `section`: the line after it opens namespaces that an earlier part of this file defines, and the section ends that where it ends. -/
+section
+open Circuits KardashevFourNormal KardashevFourBridge KardashevSmallRUP KardashevFourRUP
+abbrev Tap.four_t_num_012.Statement : Prop := Step front 22598 22963
+abbrev Tap.four_t_num_013.Statement : Prop := Step front 22963 23140
+abbrev Tap.four_t_num_014.Statement : Prop := Step front 23140 23314
+abbrev Tap.four_t_num_015.Statement : Prop := Step front 23314 23469
+abbrev Tap.four_t_num_016.Statement : Prop := Step front 23469 23637
+abbrev Tap.four_t_num_017.Statement : Prop := Step front 23637 24099
+abbrev Tap.four_t_num_018.Statement : Prop := Step front 24099 24293
+abbrev Tap.four_t_num_019.Statement : Prop := Step front 24293 24810
+abbrev Tap.four_t_num_020.Statement : Prop := Step front 24810 25054
+abbrev Tap.four_t_num_021.Statement : Prop := Step front 25054 25345
+abbrev Tap.four_t_num_022.Statement : Prop := Step front 25345 25481
+abbrev Tap.four_t_num_023.Statement : Prop := Step front 25481 25753
+end
