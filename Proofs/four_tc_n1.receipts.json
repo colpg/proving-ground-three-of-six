@@ -1,0 +1,108 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "5a983fd0b8b46a535a05b57a27685a9e0bcfe2f8ede5cd193675cb4376b676db",
+  "reason_code": "timeout"
+ },
+ "cut": "four_tc_n1_by_units",
+ "goal": "three-of-six",
+ "goal_commit": "3a14b809a7c326eafed338ce095c40faab27b714",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "four_tc_n1",
+ "parent_fingerprint": "644f9a2455ecc12dade52c41fbc8784787aba7d737f678c267d7373bb017c30b",
+ "rests_on": [
+  {
+   "entry": "e38705fd998cf4be7f056c8d83561068d11fe46a7f401b92b7d83599ae900c7e",
+   "fingerprint": "3812f76dbae9736e864b5496cc5c9c902befd0adcd6923708c07f59cdfa49176",
+   "id": "four_tc_n1_by_units",
+   "seq": 663,
+   "what": "cut"
+  },
+  {
+   "entry": "6b86edd994994de2b65113014a31766cd3e301ab163fae0f6abb49c72650c193",
+   "fingerprint": "1a581710be6f0bfd2818eb04c89e79f055576273858707e5bc9a7828945f56b3",
+   "id": "four_t_num_012",
+   "seq": 678,
+   "what": "child"
+  },
+  {
+   "entry": "a2e891b913e9d67fe887a181f5eb5c2f5f16ca43d282bb0c09ae1ccef8edd20b",
+   "fingerprint": "9e58bd0dc341611c8d52d6ab16fc7407a3b8bd3fdd18c54eb806f52152d65086",
+   "id": "four_t_num_013",
+   "seq": 679,
+   "what": "child"
+  },
+  {
+   "entry": "22e15c26be83ef1901bdf43e6b4a39a0a820f020b246f5a05b997e0de79642cc",
+   "fingerprint": "b1ed73ffa58357f3b47fa04d5f85fe919f55e0c2cb97d88ea4711b4e0aacca13",
+   "id": "four_t_num_014",
+   "seq": 680,
+   "what": "child"
+  },
+  {
+   "entry": "ed33d027ed5c11dc7ce9d93eb4c740cd734ba2d11753a237d46369071c3d1e18",
+   "fingerprint": "aaa609d16ab8e58565589bfbdf847851c56a6021af9e632d3d44e4114375c3c4",
+   "id": "four_t_num_015",
+   "seq": 681,
+   "what": "child"
+  },
+  {
+   "entry": "2cfe1ff60154b25619acf33f2ca2c0ad66ca72049ebbebb1c397dbb3ae35b255",
+   "fingerprint": "41873b66651ea225826112441e930b5cbf93da27e1af8573b4137d63f5523b90",
+   "id": "four_t_num_016",
+   "seq": 682,
+   "what": "child"
+  },
+  {
+   "entry": "559d86cc5ecc90a3b63511718e003e98773e1d9438436a44a49fd811e9bf427a",
+   "fingerprint": "2a84f970db162a7eac64f84767ab94d484e1fe65358418f08e9fca9018d6b20f",
+   "id": "four_t_num_017",
+   "seq": 683,
+   "what": "child"
+  },
+  {
+   "entry": "125967739687d4db111b8e996477b6a3f0c91aea391dfc0be5cd6f0cc67518b5",
+   "fingerprint": "e9635e7a73359e08617f19bf5d440646adf562ce57a770c409dc83ad47f2800a",
+   "id": "four_t_num_018",
+   "seq": 685,
+   "what": "child"
+  },
+  {
+   "entry": "91625b99dfd0bf3de7724ff73f8239ea9a9165c92bcbe4b66c4a3744220ca17b",
+   "fingerprint": "1e2743c5cbac1ad0b586e6c83f7b870969372c826e6b3ac13409aca2128574bf",
+   "id": "four_t_num_019",
+   "seq": 686,
+   "what": "child"
+  },
+  {
+   "entry": "240b1a84df66dc7b9bb4484a255e6ca6a43b6b80dfa9fb51ea971b777520008a",
+   "fingerprint": "75648ce678646f3244431cf511af19ab3696e4aa91ec50896d807bc7f3e7f224",
+   "id": "four_t_num_020",
+   "seq": 688,
+   "what": "child"
+  },
+  {
+   "entry": "609150ded3c544bffe2212d3dee21c4611fe5481d0c367ef62abd74daea96b10",
+   "fingerprint": "d5ec691e33fc8761c9e194747dbf077b79717d45d411c2a47576b5927ac8774a",
+   "id": "four_t_num_021",
+   "seq": 689,
+   "what": "child"
+  },
+  {
+   "entry": "176c31f006b3357b8f467763d446160ec3f33a8d98bfe242b31ce609137ac4f0",
+   "fingerprint": "7f03afc299b23249ef797cf1f71fb6ad067313454f8f857198d23fc6cf79e374",
+   "id": "four_t_num_022",
+   "seq": 690,
+   "what": "child"
+  },
+  {
+   "entry": "1e54f5bd0042ea2016c8635eb3e45b00da33103c30d33b06448dac54e7c98ac0",
+   "fingerprint": "05da169af94f2791d40b2be30d344046f101cd0f2adfedee330c4c606d4ed645",
+   "id": "four_t_num_023",
+   "seq": 695,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
