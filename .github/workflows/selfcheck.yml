@@ -7,10 +7,21 @@ on:
     branches: [master]
     # Not for a commit that only adds answers. Proving Ground commits each accepted answer under Proofs/ and has
     # judged it already; a run for each took the hosted machines that the judge needs. The run every six
-    # hours, below, judges them here.
+    # hours, below, judges them here. And not for a change to notes alone: no build and no judge reads them.
     paths-ignore:
       - "Proofs/**"
+      - "research/**"
+      - "README.md"
+      - "NOTICE"
+      - "CITATION.cff"
   pull_request:
+    # Not for a change to notes alone: no build and no judge reads them. A pull request that also touches
+    # anything else is checked whole.
+    paths-ignore:
+      - "research/**"
+      - "README.md"
+      - "NOTICE"
+      - "CITATION.cff"
   # By hand, from the Actions tab.
   workflow_dispatch:
     inputs:
@@ -29,10 +40,11 @@ permissions:
 
 concurrency:
   group: selfcheck-${{ github.ref }}
-  # A run in progress is never cancelled. Each accepted answer is a commit, and when a newer commit
+  # A run on master is never cancelled. Each accepted answer is a commit, and when a newer commit
   # cancelled the run before it, no run finished on a busy goal (seen on 2026-11-30). GitHub keeps
   # one run going and the newest one waiting, so the newest commit is always checked in the end.
-  cancel-in-progress: false
+  # A pull request is the other case: a newer push makes the run on its old head worthless.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   selfcheck:
@@ -84,6 +96,11 @@ jobs:
       - name: Build the goal inside the sandbox
         # The files in Proofs/ and Cuts/ are answers, and an answer can run code while it builds.
         run: bash tools/build.sh
+
+      - name: Refuse a Lean file of the library that no step of this check compiles
+        # Lean builds what the library's root imports and what the challenges, cuts and answers import. A file
+        # that nothing imports is never read, and the check would be green all the same.
+        run: python3 tools/unread_lean.py
 
       - name: What earlier runs judged
         # A list of answers that the judge accepted, each under a key made of the answer and of everything
