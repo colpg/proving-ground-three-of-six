@@ -50,9 +50,9 @@ jobs:
   # The steps of the check are kept in one place for every goal, colpg/proving-ground-goal-check, and run from the
   # commit named here. It is named twice: a workflow cannot read the one after the @ by itself.
   selfcheck:
-    uses: colpg/proving-ground-goal-check/.github/workflows/selfcheck.yml@e258b798fa08ef9561a88fbd683387bf206d0295
+    uses: colpg/proving-ground-goal-check/.github/workflows/selfcheck.yml@2a611c567e040f1dbac30ffd77f974cf2387df63
     with:
-      ref: e258b798fa08ef9561a88fbd683387bf206d0295
+      ref: 2a611c567e040f1dbac30ffd77f974cf2387df63
       shards: 4
       timeout_minutes: 180
       # Everything is judged again on the weekly run and when asked for by hand.
