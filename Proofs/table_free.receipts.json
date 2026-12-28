@@ -1,0 +1,49 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "table_free_join",
+ "goal": "three-of-six",
+ "goal_commit": "2f3720153dafe49853aad640d62f11961f176d6d",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "table_free",
+ "parent_fingerprint": "cbf849cacf966aeb55bfe75617d63475faacec0d30cc5b24c87fee8ab8b3b4dc",
+ "rests_on": [
+  {
+   "entry": "13c49fcec03eae4c34dbafd9a30bf28d63b0b3f83b678deafef5c5a2cb4f12e9",
+   "fingerprint": "17d6dda57ee86720a8fcb914a301a4f9ea6f2abb31cc90fa1b6c93e5f1b679f4",
+   "id": "table_free_join",
+   "seq": 529,
+   "what": "cut"
+  },
+  {
+   "entry": "68f7baa4b1c48020a85d954c91526339084cc94eb9d40c1647947f4bae4b60a9",
+   "fingerprint": "13841ad162cb131013f82b6d684906d33a385ea45716941b17d06b3007ec2fdc",
+   "id": "rows_g0",
+   "seq": 1270,
+   "what": "child"
+  },
+  {
+   "entry": "2d52dec3aadf2ec5387b2c149fca3df896f9380bcd6f8cc684010a39c91ece62",
+   "fingerprint": "d14154df96386dae1dea6dc9289deb59ef89bd5d8365ebd1a006431cf8a4d30e",
+   "id": "rows_g1",
+   "seq": 1302,
+   "what": "child"
+  },
+  {
+   "entry": "84d8f40f12aa9d6660d6a8dd07b4019183210f2d1275d484bfb240f2ea2ed2cd",
+   "fingerprint": "3092fe4cd655dd23e0dcdbab936d45c15d6cf01e6fe6484d9d2c426c40ac5942",
+   "id": "rows_g2",
+   "seq": 1314,
+   "what": "child"
+  },
+  {
+   "entry": "2ef2e3cb1e99d06cfba47a05dcb9b36ae641c3e40a8ced720610fdbc62d6d158",
+   "fingerprint": "0396a08e90d2516186767b4b1a9960db74c89d5a7efcc4905c820c15cc1662b8",
+   "id": "rows_g3",
+   "seq": 1287,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
