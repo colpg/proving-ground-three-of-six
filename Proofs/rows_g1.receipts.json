@@ -1,0 +1,108 @@
+{
+ "closed_on_record": false,
+ "closing_proof_refused": {
+  "entry": "38887fae2dca089c45ceab28ede3a512ff4bed097d8905abc62b0d0d35e095d7",
+  "reason_code": "timeout"
+ },
+ "cut": "rows_g1_join",
+ "goal": "three-of-six",
+ "goal_commit": "bd3f81c53e462f8e953bcba7fe8ea5d5388895fc",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "rows_g1",
+ "parent_fingerprint": "d14154df96386dae1dea6dc9289deb59ef89bd5d8365ebd1a006431cf8a4d30e",
+ "rests_on": [
+  {
+   "entry": "e661bb732d0a62e17b8e40dfc0d346145e46bd8c5f45982a0eeaa0988616b58f",
+   "fingerprint": "e362758dca81eaf5dc03be095b0c774a055f51650251ef7b692d207c4d117ef2",
+   "id": "rows_g1_join",
+   "seq": 526,
+   "what": "cut"
+  },
+  {
+   "entry": "576605e1db220c8b8f3f6dc1666a48fc4c003c33feed00b2c52a04b3f9eaa4e2",
+   "fingerprint": "66f482e4b9458f89a6fcd4c40149c16c59135832dc1ed2fba3fd3c82bb52ed09",
+   "id": "rows_12",
+   "seq": 1279,
+   "what": "child"
+  },
+  {
+   "entry": "d830dd034764bc6e88d52ca47f93a645e8759881d97d037d7dbf10e895ad5722",
+   "fingerprint": "1c6bfb5223b3f7ce4ca311b6cf4ff7f232b6cfc877ddbfb53e61fe22ed39137f",
+   "id": "rows_13",
+   "seq": 1289,
+   "what": "child"
+  },
+  {
+   "entry": "6d3c28e3776edf249e7b4cc4eed5e752fa768779a0752816286dfc4263fc5cbf",
+   "fingerprint": "1e70688c708deb9217376b36d02bd3d5db024d723f9838e69650d4ba61b952a4",
+   "id": "rows_14",
+   "seq": 1290,
+   "what": "child"
+  },
+  {
+   "entry": "cc13c3c8ee3ecffbfac22d14c8d33e6cdefaf335f7553bac5228c423e5f3d753",
+   "fingerprint": "db895e4164655a9b99e8474abf4e6e7124a5b92b2ffd301014e043948f068f19",
+   "id": "rows_15",
+   "seq": 1155,
+   "what": "child"
+  },
+  {
+   "entry": "08568a0d577c5531bd313af2258610ebc5f33ead022ae1eda935d31efe77a154",
+   "fingerprint": "336c8b776e5fd098d7dc9914a1141f931fb6ab8da6a1d42ca45d3e2165ce82ab",
+   "id": "rows_16",
+   "seq": 1291,
+   "what": "child"
+  },
+  {
+   "entry": "79c361d991efa6042189ed3a58c1adda737c433457885551aae008053c31d7ec",
+   "fingerprint": "3f87189203d549beb95dbbcd687ae4b720ff88fb4a2e9e93ad3311a30a0367a8",
+   "id": "rows_17",
+   "seq": 1292,
+   "what": "child"
+  },
+  {
+   "entry": "60b676a05dc3a1811f208433ad0af3aea347e2e608fbcd710570a35278b886fa",
+   "fingerprint": "7b358d8b2d57eebc1a55ebb44a3511c9808cb8ba4cd6e8d4483b0cd8506812b2",
+   "id": "rows_18",
+   "seq": 1293,
+   "what": "child"
+  },
+  {
+   "entry": "90bafd245720693f78459a19b7185a7197156bed9ac7f2f1b9916d8ee9e92203",
+   "fingerprint": "7c922ef83bdc3b6807daab601efb9a99aaaf0c8d38580f485d72060ffce2711a",
+   "id": "rows_19",
+   "seq": 1294,
+   "what": "child"
+  },
+  {
+   "entry": "64b3d60c650b3099d193f8d1e595a44389e38281a4d2f725e4834a33e9211555",
+   "fingerprint": "0fe0f615519a03f22c3b8d767ae937bc4042d9b79770ed8553d8b815ee1cb777",
+   "id": "rows_20",
+   "seq": 1295,
+   "what": "child"
+  },
+  {
+   "entry": "6e0febb0cae4fbc49ea72da55f943e43eccaf9a4866a36aec4589e96eecef46c",
+   "fingerprint": "db36ec3cbc1377bbb293eadbbb077d3406ab10d2b59fcbc696aa4bf6fc98d57c",
+   "id": "rows_21",
+   "seq": 1296,
+   "what": "child"
+  },
+  {
+   "entry": "5fbdfa01689397348d73fc8432b8950e72ee66e030409e562ea3a8b0e834b647",
+   "fingerprint": "327875feab6d724db311bdf6c4da57cdadea395db39dedb3f51c64867fdea732",
+   "id": "rows_22",
+   "seq": 1297,
+   "what": "child"
+  },
+  {
+   "entry": "64ca22481a3c89d1283f8760603069a95cd1dc964a2263aaa9127428772af899",
+   "fingerprint": "04f4784f414059b17c16305595fbe659f2a1af774fdb62c5cbdc807ec6af2960",
+   "id": "rows_23",
+   "seq": 1298,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
