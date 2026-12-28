@@ -1,0 +1,63 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "three_of_six_by_taps",
+ "goal": "three-of-six",
+ "goal_commit": "2f3720153dafe49853aad640d62f11961f176d6d",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "three_of_six",
+ "parent_fingerprint": "3f4094e581c75a09c5eeae90ac884831868e9a8ee5daa2e30b4176077aaa22c6",
+ "rests_on": [
+  {
+   "entry": "1ab3bf893ca039388c8bbab8484e35204d05fd33a4352fc2e65f02954194a02b",
+   "fingerprint": "d4d1b58e33fe76dba436a94ccea213b451ffaa02f47a77c1a7ec034cb65c94c5",
+   "id": "three_of_six_by_taps",
+   "seq": 525,
+   "what": "cut"
+  },
+  {
+   "entry": "5c571e01840e1ccbe6cfbe1df8661ccecb04cdedc3ed49fcda878f1d7eff065c",
+   "fingerprint": "8ca856c4e376488975a4a704a0c751f47be64c9bd9d20048d5b73e7e0a6e2997",
+   "id": "tap_reduction",
+   "seq": 591,
+   "what": "child"
+  },
+  {
+   "entry": "cf51c4e01dd87f9622ed68121d149e5aee9352568541299380c373341e6dc547",
+   "fingerprint": "9b5e4e6d62080f3c1c23a6d408a2e685b7cb9f7e87cade7a5df189a8b065ff03",
+   "id": "reach_keeps_taps",
+   "seq": 544,
+   "what": "child"
+  },
+  {
+   "entry": "6a1f6c07ca95176e8feeda6aa208e3296e1e8d89c7816e11aae9331a98982976",
+   "fingerprint": "cbf849cacf966aeb55bfe75617d63475faacec0d30cc5b24c87fee8ab8b3b4dc",
+   "id": "table_free",
+   "seq": 1315,
+   "what": "child"
+  },
+  {
+   "entry": "853128d98e6b76ca6c7e206428d5ca302c22ed6c7c5be8376d4818379e63dc73",
+   "fingerprint": "fe575506f64609997bfbd779c490478b96fca95fdc0e722ee76092e3e25fcb2d",
+   "id": "tap_free_sound",
+   "seq": 564,
+   "what": "child"
+  },
+  {
+   "entry": "4e5fc4c09d771c9b08486cb84acfa0460e27595a6d12102fecf59a19f93c74a2",
+   "fingerprint": "a02348dec034471232642e720c9b92b1a453f2965963c7b208be4d1d1d1da1e3",
+   "id": "far_rows",
+   "seq": 537,
+   "what": "child"
+  },
+  {
+   "entry": "e7a05acd27495eadab3f4910b1d72c471635110c845c04ce33eca6ac03eced70",
+   "fingerprint": "513932525ae1ce60204736e2666e8dc3f4332b6e7de7182601362deb59683315",
+   "id": "unpack_k",
+   "seq": 533,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
