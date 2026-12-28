@@ -1,0 +1,35 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "three_of_six_exact_split",
+ "goal": "three-of-six",
+ "goal_commit": "2f3720153dafe49853aad640d62f11961f176d6d",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "three_of_six_exact",
+ "parent_fingerprint": "a621dc4fedf4d118e6ef1d5836166044e34913e788a4f5ed783d009b0b4673b1",
+ "rests_on": [
+  {
+   "entry": "66648d1d54afa51fec718941ee5223556a18d21bed61ea12b15e39ef5be2ee32",
+   "fingerprint": "ee392050131cbfd63add1701748923a696c47724844aef70a9c94c930b1582a2",
+   "id": "three_of_six_exact_split",
+   "seq": 530,
+   "what": "cut"
+  },
+  {
+   "entry": "28918ca9b5252832c3a5ae765e37549d21bd8a81bea3bb3935fdae8876d93a63",
+   "fingerprint": "09fd9f727841c08ce458fe1459bd352ac72b5348a830c9ff241fb0e6452b7b99",
+   "id": "up_six",
+   "seq": 535,
+   "what": "child"
+  },
+  {
+   "entry": "2242e994319eed10d222103638d8d2c7efe4209c385292b3a061b59258f3f8a5",
+   "fingerprint": "3f4094e581c75a09c5eeae90ac884831868e9a8ee5daa2e30b4176077aaa22c6",
+   "id": "three_of_six",
+   "seq": 1316,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
